@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | CurveFit Waist Trainers</title>
+  <meta name="description" content="Contact CurveFit Waist Trainers - Get in touch with Senamile Marchenko for waist trainer inquiries." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="brand" href="index.html">CurveFit</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container contact-page">
+    <h1>Contact Us</h1>
+    <p>If you have any questions or would like to place an order, we’d love to hear from you!</p>
+<div class="contact-info">
+      <p><strong>Owner:</strong> Senamile Marchenko</p>
+      <p><strong>WhatsApp Line:</strong> <a href="https://wa.me/27795678901" target="_blank">079 567 8901</a></p>
+      <p><strong>Landline:</strong> 012 238 98172</p>
+      <p><strong>Email:</strong> <a href="mailto:info@curvefit.co.za">info@curvefit.co.za</a> (example)</p>
+    </div>
+
+    <h2>Send a Message</h2>
+    <form id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" />
+        <span id="nameError" class="error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" />
+        <span id="emailError" class="error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea id="message" name="message"></textarea>
+        <span id="messageError" class="error"></span>
+      </div>
+<div class="form-group checkbox">
+        <input type="checkbox" id="consent" name="consent" />
+        <label for="consent">I agree that my details can be used to respond to my message.</label>
+      </div>
+
+      <button type="submit" class="btn">Send Message</button>
+      <p id="formMessage" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> CurveFit | Created by Senamile Marchenko</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

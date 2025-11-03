@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gallery | CurveFit Waist Trainers</title>
+  <meta name="description" content="Gallery of CurveFit products and real customers (stock images used for demo)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="brand" href="index.html">CurveFit</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+ <main class="container gallery-page">
+    <h1>Gallery</h1>
+    <p>Photos showing product styles and real-life fits. Images from our collection and free stock sources.</p>
+
+    <div class="gallery-grid">
+      <button class="gallery-item" data-full="assets/gallery1.jpg">
+        <img src="assets/gallery1.jpg" alt="Customer wearing Signature Trainer in a dress" />
+      </button>
+
+      <button class="gallery-item" data-full="assets/gallery2.jpg">
+        <img src="assets/gallery2.jpg" alt="Sport Trainer used during workout" />
+      </button>
+
+      <button class="gallery-item" data-full="assets/gallery3.jpg">
+        <img src="assets/gallery3.jpg" alt="Luxe Trainer styled under a blouse" />
+      </button>
+
+      <button class="gallery-item" data-full="assets/gallery4.jpg">
+        <img src="assets/gallery4.jpg" alt="Close up of waist trainer material and hook fastenings" />
+      </button>
+    </div>
+
+    <p class="small">Photos used for educational purposes. Unsplash / Pexels.</p>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> CurveFit | Created by Senamile Marchenko</p>
+</div>
+  </footer>
+
+  <!-- Lightbox container - script.js should open/close this automatically if you have the lightbox code -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightboxClose" aria-label="Close image">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // If your script.js already adds gallery behaviour, this will be redundant.
+    // This small inline script provides a fallback lightbox if script.js doesn't exist.
+    (function(){
+      const items = document.querySelectorAll('.gallery-item');
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbClose = document.getElementById('lightboxClose');
+
+      items.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const full = btn.getAttribute('data-full');
+          lbImg.src = full;
+          lbImg.alt = btn.querySelector('img').alt || '';
+          lb.style.display = 'flex';
+          lb.setAttribute('aria-hidden', 'false');
+        });
+      });
+lbClose.addEventListener('click', () => {
+        lb.style.display = 'none';
+        lb.setAttribute('aria-hidden', 'true');
+        lbImg.src = '';
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          lbClose.click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

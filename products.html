@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Products | CurveFit Waist Trainers</title>
+  <meta name="description" content="Shop CurveFit waist trainers - sizes, prices and features." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="brand" href="index.html">CurveFit</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="products.html" class="active">Products</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<main class="container products-page">
+    <h1>Products</h1>
+    <p>Choose your trainer — available in multiple sizes. All product descriptions include care & sizing advice.</p>
+
+    <section class="product-grid">
+      <!-- Product card 1 -->
+      <article class="product-card">
+        <img src="assets/product1.jpg" alt="CurveFit Signature Trainer — black" />
+        <div class="card-body">
+          <h3>Signature Trainer</h3>
+          <p class="desc">Breathable fabric, flexible boning for daily wear.</p>
+          <p class="price">R299</p>
+          <p class="sizes">Sizes: S, M, L, XL</p>
+          <button class="btn view-detail" data-product="Signature Trainer">View</button>
+        </div>
+      </article>
+      <!-- Product card 2 -->
+      <article class="product-card">
+        <img src="assets/product2.jpg" alt="CurveFit Sport Trainer — grey" />
+        <div class="card-body">
+          <h3>Sport Trainer</h3>
+          <p class="desc">Lightweight, designed for exercise and support.</p>
+          <p class="price">R339</p>
+          <p class="sizes">Sizes: S, M, L</p>
+          <button class="btn view-detail" data-product="Sport Trainer">View</button>
+        </div>
+      </article>
+
+      <!-- Product card 3 -->
+      <article class="product-card">
+        <img src="assets/product3.jpg" alt="CurveFit Luxe Trainer — nude" />
+        <div class="card-body">
+          <h3>Luxe Trainer</h3>
+          <p class="desc">Soft lining and enhanced waist shaping.</p>
+          <p class="price">R399</p>
+          <p class="sizes">Sizes: M, L, XL</p>
+          <button class="btn view-detail" data-product="Luxe Trainer">View</button>
+        </div>
+      </article>
+    </section>
+<section class="product-info container">
+      <h2>Sizing & Care</h2>
+      <ul>
+        <li>Measure around the narrowest part of your waist to choose the right size.</li>
+        <li>Hand wash cold and air dry to protect the fabric.</li>
+        <li>Start with short wear sessions and increase gradually.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> CurveFit | Created by Senamile Marchenko</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Simple product "View" behaviour (opens small modal-like alert)
+    document.querySelectorAll('.view-detail').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-product');
+        alert(name + " — For orders and sizing, contact us via the contact page or WhatsApp.");
+      });
+    });
+  </script>
+</body>
+</html>
