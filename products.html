@@ -30,37 +30,28 @@
       <!-- Product card 1 -->
       <article class="product-card">
         <img src="assets/product1.jpg" alt="CurveFit Signature Trainer — black" />
-        <div class="card-body">
-          <h3>Signature Trainer</h3>
-          <p class="desc">Breathable fabric, flexible boning for daily wear.</p>
-          <p class="price">R299</p>
-          <p class="sizes">Sizes: S, M, L, XL</p>
-          <button class="btn view-detail" data-product="Signature Trainer">View</button>
-        </div>
-      </article>
-      <!-- Product card 2 -->
-      <article class="product-card">
-        <img src="assets/product2.jpg" alt="CurveFit Sport Trainer — grey" />
-        <div class="card-body">
-          <h3>Sport Trainer</h3>
-          <p class="desc">Lightweight, designed for exercise and support.</p>
-          <p class="price">R339</p>
-          <p class="sizes">Sizes: S, M, L</p>
-          <button class="btn view-detail" data-product="Sport Trainer">View</button>
-        </div>
-      </article>
+        <div class="product-search">
+  <label for="searchInput">Search products:</label>
+  <input id="searchInput" type="text" placeholder="Type a product name..." onkeyup="searchProduct()" />
+</div>
+<section id="productGrid" class="product-grid">
+  <article class="product-card">
+    <h3 class="product-name">Signature Trainer</h3>
+    <img src="assets/product1.jpg" alt="Signature Trainer" />
+    <p class="price">R299</p>
+  </article>
 
-      <!-- Product card 3 -->
-      <article class="product-card">
-        <img src="assets/product3.jpg" alt="CurveFit Luxe Trainer — nude" />
-        <div class="card-body">
-          <h3>Luxe Trainer</h3>
-          <p class="desc">Soft lining and enhanced waist shaping.</p>
-          <p class="price">R399</p>
-          <p class="sizes">Sizes: M, L, XL</p>
-          <button class="btn view-detail" data-product="Luxe Trainer">View</button>
-        </div>
-      </article>
+  <article class="product-card">
+    <h3 class="product-name">Sport Trainer</h3>
+    <img src="assets/product2.jpg" alt="Sport Trainer" />
+    <p class="price">R339</p>
+  </article>
+
+  <article class="product-card">
+    <h3 class="product-name">Luxe Trainer</h3>
+    <img src="assets/product3.jpg" alt="Luxe Trainer" />
+    <p class="price">R399</p>
+  </article>
     </section>
 <section class="product-info container">
       <h2>Sizing & Care</h2>
@@ -88,5 +79,9 @@
       });
     });
   </script>
+   <script src="script.js"></script>
+</body>
+</html>
+</script>
 </body>
 </html>

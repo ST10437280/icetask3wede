@@ -34,12 +34,11 @@
     </div>
 
     <h2>Send a Message</h2>
-    <form id="contactForm" novalidate>
-      <div class="form-group">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" />
-        <span id="nameError" class="error"></span>
-      </div>
+   <form id="contactForm" onsubmit="return validateContactForm(event)" novalidate>
+  <!-- name, email, message, consent inputs as you already have -->
+  <button type="submit" class="btn">Send Message</button>
+  <p id="formMessage" aria-live="polite"></p>
+</form>
 
       <div class="form-group">
         <label for="email">Email:</label>
@@ -68,7 +67,53 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+ <script>
+  function validateContactForm(e) {
+    // prevent form from submitting (we're simulating a submission)
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const consent = document.getElementById('consent').checked;
+    const formMessage = document.getElementById('formMessage');
+
+    // clear previous errors
+    document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+    let valid = true;
+
+    if (!name) {
+      document.getElementById('nameError').textContent = 'Please enter your name';
+      valid = false;
+    }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailPattern.test(email)) {
+      document.getElementById('emailError').textContent = 'Please enter a valid email';
+      valid = false;
+    }
+    if (!message || message.length < 10) {
+      document.getElementById('messageError').textContent = 'Message must be at least 10 characters';
+      valid = false;
+    }
+    if (!consent) {
+      formMessage.textContent = 'Please agree to let us contact you.';
+      formMessage.style.color = 'crimson';
+      valid = false;
+    }
+
+    if (!valid) {
+      formMessage.textContent = 'Please fix the errors above and try again.';
+      formMessage.style.color = 'crimson';
+      return false;
+    }
+
+    // Simulate processing and success (no backend required)
+    formMessage.style.color = 'green';
+    formMessage.textContent = 'Thanks — your message has been submitted (simulation).';
+    document.getElementById('contactForm').reset();
+    return false; // prevent real submit
+  }
+</script>
 </body>
 </html>
